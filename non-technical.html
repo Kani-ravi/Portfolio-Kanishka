@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Non-Technical Events | Kanishka Ravi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="events-page">
+
+    <header class="events-topbar">
+        <a href="events.html">← Back to Events</a>
+        <a href="profile.html">My Profile ↗</a>
+    </header>
+
+    <main class="event-detail-main">
+
+        <div class="events-heading">
+            <h1>Non-Technical Events</h1>
+            <p>Cultural Expressions, Performances and Experiences</p>
+        </div>
+
+        <nav class="event-tabs">
+            <a href="#cultural">Cultural Dance</a>
+            <a href="#cit">CIT</a>
+            <a href="#saveetha">Saveetha</a>
+            <a href="#freshers">Freshers' Day</a>
+            <a href="#mun">MUN</a>
+            <a href="#new gen parliment">New Gen Parliment</a>
+        </nav>
+
+        <section class="event-detail-section" id="cultural">
+            <span class="event-label">CULTURAL EVENT</span>
+            <h2>Cultural Dance</h2>
+            <p>
+                Participated in a cultural dance performance,
+                expressing creativity and passion through dance.
+            </p>
+
+            <div class="event-gallery single-photo">
+                <img src="culturals dance .jpeg"
+                     alt="Cultural dance performance">
+            </div>
+        </section>
+
+        <section class="event-detail-section" id="cit">
+            <span class="event-label">INTER-COLLEGE PERFORMANCE</span>
+            <h2>Chennai Institute of Technology</h2>
+            <p>
+                Participated in a dance performance at
+                Chennai Institute of Technology (CIT).
+            </p>
+
+            <div class="event-gallery single-photo">
+                <img src="cit dance 1.jpeg"
+                     alt="Dance performance at Chennai Institute of Technology">
+            </div>
+        </section>
+
+        <section class="event-detail-section" id="savitha">
+            <span class="event-label">INTER-COLLEGE PERFORMANCE</span>
+            <h2>Saveetha Engineering College</h2>
+            <p>
+                Participated in a dance performance at
+                Saveetha Engineering College.
+            </p>
+
+            <div class="event-gallery single-photo">
+                <img src="simats dance certi 1.jpeg"
+                     alt="Dance performance at Saveetha Engineering College">
+            </div>
+        </section>
+
+        <section class="event-detail-section" id="freshers">
+            <span class="event-label">COLLEGE CULTURAL EVENT</span>
+            <h2>Freshers' Day</h2>
+            <p>
+                Took part in a dance performance during the
+                college Freshers' Day celebration.
+            </p>
+
+            <div class="event-gallery single-photo">
+                <img src="freshers dance.jpeg"
+                     alt="Freshers Day dance performance">
+            </div>
+        </section>
+
+        <section class="event-detail-section" id="mun">
+            <span class="event-label">MODEL UNITED NATIONS</span>
+            <h2>Model United Nations (MUN)</h2>
+            <p>
+                Participated in Model United Nations, representing
+                South Sudan in the United Nations Gender Association.
+                The experience provided an opportunity to engage in
+                discussions and understand international perspectives.
+            </p>
+
+            <div class="event-gallery mun-gallery">
+                <img src="mun 1.jpeg" alt="MUN participation photo 1">
+                <img src="mun 2.jpeg" alt="MUN participation photo 2">
+                <img src="mun 3.jpeg" alt="MUN participation photo 3">
+                <img src="mun 4.jpeg" alt="MUN participation photo 4">
+            </div>
+        </section>
+    
+<section class="event-detail-section" id=""new gen parliment>
+
+    <span class="ngp-category">LEADERSHIP & PARLIAMENTARY INITIATIVE</span>
+
+    <h2>New Gen Parliament</h2>
+
+    <p class="ngp-description">
+        Participated in the New Gen Parliament initiative
+        at Sathyabama as the Minister of Water Resources,
+        representing the Ruling Party.
+    </p>
+
+    <div class="ngp-gallery">
+        <img src="new gen par.jpeg"
+             alt="New Gen Parliament">
+    </div>
+
+</section>
+<a href="new gen par.jpeg"
+   class="image-preview-link"
+   data-image-preview>
+   
+</a>
+
+
+
+    </main>
+
+    <footer class="events-footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="education.html">Education</a>
+        <a href="skills.html">Skills</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="achievements.html">Achievements</a>
+    </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lightbox = document.createElement("div");
+    lightbox.className = "image-lightbox";
+
+    const closeButton = document.createElement("button");
+    closeButton.className = "image-lightbox-close";
+    closeButton.innerHTML = "&times;";
+    closeButton.setAttribute("aria-label", "Close image");
+
+    const fullImage = document.createElement("img");
+    fullImage.alt = "Full size preview";
+
+    lightbox.appendChild(closeButton);
+    lightbox.appendChild(fullImage);
+    document.body.appendChild(lightbox);
+
+    const images = document.querySelectorAll(
+        ".event-card img, .achievement-card img, .event-gallery img, .achievement-gallery img, .event-image, .achievement-image"
+    );
+
+    images.forEach(function (img) {
+        img.addEventListener("click", function () {
+            fullImage.src = img.currentSrc || img.src;
+            fullImage.alt = img.alt || "Full size preview";
+            lightbox.classList.add("active");
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove("active");
+        fullImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+    });
+
+});
+</script>
+
+
+</body>
+</html>

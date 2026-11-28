@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Events | Kanishka Ravi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="events-page">
+
+    <header class="events-topbar">
+        <a href="events.html">← Back to Events</a>
+        <a href="profile.html">My Profile ↗</a>
+    </header>
+
+    <main class="event-detail-main">
+
+        <div class="events-heading">
+            <h1>Technical Events</h1>
+            <p>Innovation, Technology and Problem-Solving Experiences</p>
+        </div>
+
+        <nav class="event-tabs">
+            <a href="#symposium">Symposium</a>
+            <a href="#hackathon">Hackathon</a>
+            <a href="#ideathon">Ideathon</a>
+            <a href="#product-pitch">Product Design Pitch</a>
+            <a href="#workshops">Workshops</a>
+        </nav>
+
+        <section class="event-detail-section" id="symposium">
+            <span class="event-label">TECHNICAL EVENT</span>
+            <h2>IgniteX 26 – Neural Rush</h2>
+            <p>
+                Neural Rush was an AI-based technical quiz conducted as
+                part of the national-level symposium IgniteX 26.
+                The event included multiple rounds that tested participants'
+                knowledge and problem-solving abilities in Artificial Intelligence.
+                I served as a coordinator along with my team.
+            </p>
+
+            <div class="event-gallery">
+                <img src="ignitex 1.jpeg" alt="Neural Rush event photo">
+                <img src="ignitex 2.jpeg" alt="Neural Rush team photo">
+            </div>
+        </section>
+
+        <section class="event-detail-section" id="hackathon">
+            <span class="event-label">HACKATHON</span>
+            <h2>Smart India Hackathon</h2>
+            <p>
+                Our problem statement was to develop a software system
+                to check compliance of packaged commodities under the
+                Legal Metrology Rules, 2011, by scanning product images
+                and labels.
+            </p>
+
+            <div class="event-gallery">
+                <img src="sih 1.jpeg" alt="Smart India Hackathon">
+                <img src="sih 2.jpeg" alt="Smart India Hackathon team">
+            </div>
+
+            <h3>InnovateX – 8-Hour Hackathon</h3>
+            <p>
+                InnovateX was an eight-hour hackathon hosted by
+                Sathyabama Institute of Science and Technology.
+                I contributed as a coordinator, helping with event
+                coordination and arrangements.
+            </p>
+
+            <div class="event-gallery">
+                <img src="innovate x 2.jpeg" alt="InnovateX event">
+                <img src="innovate x 3.jpeg" alt="InnovateX event">
+            </div>
+        </section>
+
+        <section class="event-detail-section" id="ideathon">
+            <span class="event-label">IDEA PRESENTATION</span>
+            <h2>Vision Vertex</h2>
+            <p>
+                Vision Vertex was our ideathon project idea for a website
+                focused on addressing online threats such as spam and phishing.
+                The concept aimed to help users identify suspicious digital
+                content and improve awareness of online safety.
+            </p>
+
+            <div class="event-gallery">
+                <img src="ideathon 1.jpeg" alt="Vision Vertex presentation">
+                <img src="ideathon 2.jpeg" alt="Vision Vertex team">
+                <img src="ideathon certi.jpeg" alt="Vision Vertex project">
+            </div>
+        </section>
+
+        <section class="event-detail-section" id="product-pitch">
+            <span class="event-label">PRODUCT DESIGN PITCH</span>
+            <h2>Sentinel Shield</h2>
+            <p>
+                Sentinel Shield was our product design pitch focused on
+                women's safety. We presented the concept of a compact,
+                attachable wearable safety device designed with an
+                alert-based safety feature.
+            </p>
+
+            <div class="event-award">
+                First Place – Kanishka Ravi and Vigneshwari R.
+            </div>
+
+            <div class="event-gallery">
+                <img src="pdp 1.jpeg" alt="Sentinel Shield presentation">
+                <img src="pdp 2.jpeg" alt="Sentinel Shield event">
+            </div>
+        </section>
+
+        <section class="event-detail-section" id="workshops">
+            <span class="event-label">LEARNING AND KNOWLEDGE SHARING</span>
+            <h2>Workshops</h2>
+
+            <h3>Machine Learning Workshop</h3>
+            <p>
+                Conducted a workshop introducing participants to
+                Machine Learning concepts and their practical applications.
+            </p>
+
+            <h3>AI-Driven Workshop</h3>
+            <p>
+                Conducted an AI-driven workshop focusing on Artificial
+                Intelligence concepts, applications and technology-based
+                problem-solving.
+            </p>
+
+            <div class="event-gallery">
+                <img src="ml workshop 1.jpeg" alt="AI workshop">
+                <img src="ml workshop 2.jpeg" alt="AI workshop">
+                <img src="ai workshop 1.jpeg" alt="AI workshop">
+                <img src="ai workshop 2.jpeg" alt="AI workshop">
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="events-footer">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="education.html">Education</a>
+        <a href="skills.html">Skills</a>
+        <a href="events.html" class="active">Events</a>
+        <a href="achievements.html">Achievements</a>
+    </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const imageLinks = document.querySelectorAll(
+        "a[data-image-preview]"
+    );
+
+    const overlay = document.createElement("div");
+    overlay.className = "image-preview-overlay";
+
+    overlay.innerHTML = `
+        <button class="image-preview-close"
+                aria-label="Close preview">&times;</button>
+        <img src="" alt="Image preview">
+    `;
+
+    document.body.appendChild(overlay);
+
+    const previewImage = overlay.querySelector("img");
+    const closeButton = overlay.querySelector("button");
+
+    imageLinks.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+
+            previewImage.src = link.href;
+            overlay.classList.add("active");
+        });
+    });
+
+    function closePreview() {
+        overlay.classList.remove("active");
+        previewImage.src = "";
+    }
+
+    closeButton.addEventListener("click", closePreview);
+
+    overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) {
+            closePreview();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closePreview();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
